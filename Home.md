@@ -2,4 +2,6 @@ Welcome to the nplinker wiki!
 
 ***
 
-[[Web application|Webapp]]
+* [[Installing the web application|WebappInstallation]]
+* [[Using the web application|WebappUsage]]]
+* [[FAQs|FAQs]]
