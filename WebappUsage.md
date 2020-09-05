@@ -2,7 +2,7 @@
 
 Once your dataset has finished loading, you should be able to access the web application simply by browsing to <http://localhost:5006/npapp>. If everything worked correctly, you will see a page layout similar to the image below:
 
-TODO image 1
+[[images/userguide1.png]]
 
 The fundamental feature of the web application interface is the set of 4 tables displayed side-by-side. Each of these tables contains a list of the objects NPLinker was able to extract from the dataset. From left to right, they are: Molecular Families (MFs), spectra, BGCs, and GCFs. 
 
@@ -53,6 +53,6 @@ There should only be a single spectrum left in the spectra table at this point. 
 5. Click on the blue header that says "12 GCFs linked to Spectrum(id=9, …)" to view the list of GCFs in addition to metadata about the Spectrum itself. Each entry in the GCF list can in turn be expanded to view more information about the individual GCFs
 6. If you want to change the Metcalf scoring threshold, click the "Configure Metcalf scoring" button and adjust the slider to set the new threshold value. Changes should be reflected in existing results immediately
 
-TODO image 2
+[[images/userguide2.png]]
 
 
