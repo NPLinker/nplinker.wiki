@@ -10,7 +10,7 @@ A: When displaying scoring results, NPLinker will highlight strains that are sha
 
 *Q: What do the different colours mean in the result headings?*
 
-A: Normally lists of objects in the results will have the light orange background colour seen in Figure 3. However in some cases you may see a pinkish colour instead, as in the image below. This simply indicates that the object in question has one or more annotations associated with it (e.g. from GNPS), which can be viewed by expanding the entry for the object.
+A: Normally lists of objects in the results will have a light orange background colour, like the final entry in the image below. However in some cases you may see a pinkish colour instead, as with the other resutls in the image. This simply indicates that the object in question has one or more annotations associated with it (e.g. from GNPS), which can be viewed by expanding the entry for the object.
 
 [[images/faq2.png]]
 

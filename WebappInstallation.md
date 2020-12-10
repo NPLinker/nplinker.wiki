@@ -31,22 +31,21 @@ The Docker version of NPLinker has no direct access to the filesystem on your lo
 Next, you need to add a few lines to the ```nplinker.toml``` configuration file to tell the web application which dataset it should load. Open the file in any text editor and paste in these lines:
 ```
 [dataset]
-    root = ""
-    platform_id = "MSV000079284"
+    root = "platform:MSV000079284"
 ```
-Then save and close the file. The ```platform_id``` value is all that is required to load a remote dataset - given a valid ID, the application will connect to the Paired Omics platform, download the project metadata, and then retrieve the individual dataset files. The "root" value is used when you want to load a local dataset, and is set to an empty string in this case to indicate it is not being used. For more information on the configuration file, see [here](https://github.com/sdrogers/nplinker/blob/master/prototype/nplinker/data/nplinker.toml).
+Then save and close the file. The ```root``` value is all that is required to load a dataset. It can be set to a local folder, or combined with the "platform:" prefix and a valid ID to the Paired Omics platform, download the selected project metadata, and then retrieve the individual dataset files. For more information on the configuration file, see [here](https://github.com/sdrogers/nplinker/blob/master/prototype/nplinker/data/nplinker.toml).
 
 ## Running the web application
 
 With the configuration file created, you're ready to launch the web application and open it in your browser. To start the app, run this command from your terminal/console window:
 
-```docker run --name webapp -p 5006:5006 -v <your shared folder>:/data:rw andrewramsay/nplinker```
+```docker run --rm --name webapp -p 5006:5006 -v <your shared folder>:/data:rw andrewramsay/nplinker```
 
 where ```<your shared folder>``` is the full path to the folder you created above. For example:
 
-```docker run --name webapp -p 5006:5006 -v c:\users\myusername\desktop\nplinker_shared:/data:rw andrewramsay/nplinker```
+```docker run --rm --name webapp -p 5006:5006 -v c:\users\myusername\desktop\nplinker_shared:/data:rw andrewramsay/nplinker```
 
-The parameters are all quite simple: ```--name``` tells Docker to assign the name ```webapp``` to this container, the ```-p ...``` tells it to open a port so you can connect to the web app inside, and ```-v``` tells Docker where your shared folder is located. 
+The parameters are all quite simple: ```--rm``` means "delete the container when it stops running" (this will not delete the data it generates!), ```--name``` tells Docker to assign the name ```webapp``` to this container, the ```-p ...``` tells it to open a port so you can connect to the web app inside, and ```-v``` tells Docker where your shared folder is located. 
 
 Assuming everything is configured correctly, the NPLinker application will be launched and you will see messages being printed out as it begins to download and extracts the various files from the project specified in the configuration file. The downloaded files are cached inside your shared folder, so they won't be downloaded again if you run the web app more than once for the same dataset. 
 
