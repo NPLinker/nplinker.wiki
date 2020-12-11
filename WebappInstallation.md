@@ -24,6 +24,8 @@ Before you can run the web application, you need to have a dataset that will be 
 
 The simplest option to get started is to load a dataset from the Paired Omics platform. We will use the dataset with ID **MSV000079284**, which you can view details about on [this page](https://pairedomicsdata.bioinformatics.nl/projects/4b29ddc3-26d0-40d7-80c5-44fb6631dbf9.4). The metadata for this project stored on the platform contains links to all the information NPLinker requires, so the only thing you need to provide is a basic configuration file to tell the application which project ID should be loaded. 
 
+**NOTE**: for a detailed guide on loading a local dataset, see [[LoadingLocalData]].
+
 ### Setting up a shared folder
 The Docker version of NPLinker has no direct access to the filesystem on your local machine, so the first step is to choose a folder that you will use for sharing files with the NPLinker application. Create an empty folder called ```nplinker_shared``` anywhere you like, and then create an empty text file inside it called ```nplinker.toml```. If you want to load a local dataset, this is also where those files would need to be stored (more on this later). 
 
