@@ -86,7 +86,7 @@ Taking this line by line, it is saying:
 
 When NPLinker loads your data, it will warn if it encounters any strains that don't appear in the set of mappings you supply. To make it easier to determine if there are missing mappings, NPLinker generates a pair of CSV files called "unknown_strains_met.csv" and "unknown_strains_gen.csv" each time it is executed. These files will be located inside the ```dataset_1``` folder. Each contains a list of the unknown strain labels found in the metabolomics and genomics data. 
 
-**NOTE**: it may also be necessary to adjust how NPLinker parses strain labels from BiG-SCAPE output. See [[this FAQ entry|FAQs#nplinker-is-still-showing-lots-of-warnings-about-unknown-strains-even-after-adding-strain_mappingscsv]] for a workaround. 
+**NOTE**: it may also be necessary to adjust how NPLinker parses strain labels from BiG-SCAPE output. See [[this FAQ entry|FAQs#nplinker-is-still-showing-lots-of-warnings-about-unknown-strains-even-after-adding-strain_mappingscsv]] for more information. 
 
 # 6. Starting the NPLinker Docker image
 
