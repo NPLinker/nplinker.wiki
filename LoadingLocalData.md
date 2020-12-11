@@ -5,8 +5,8 @@ This guide describes the steps that need to be taken by first-time users of NPLi
 Prerequisites:
 * [Docker](https://docs.docker.com/get-docker/)
 * Metabolomics data. Typically the contents of the GNPS "Clustered Spectra as MGF" .zip file for the job submitted.
-* Genomics data is available. At minimum a folder of antiSMASH .gbk files. BiG-SCAPE data can optionally be provided, but will be generated if not found.
-* A strain mappings CSV file (see below for details)
+* Genomics data. At minimum a folder of antiSMASH .gbk files. BiG-SCAPE data can optionally be provided, but will be generated if not found.
+* A strain mappings CSV file (see below for details).
 
 ## 1. Create a shared folder for NPLinker files
 
@@ -34,7 +34,7 @@ Examples assuming nplinker_shared is in your home folder
   * root = "/Users/myusername/nplinker_shared/dataset_1"
 * Linux:
   * root = "/home/myusername/nplinker_shared/dataset_1"
-* Windows (NOTE: use "/" or "\\" as path separators):
+* Windows (NOTE: use "/" or "\\\\" as path separators):
   * root = "c:/Users/myusername/nplinker_shared/dataset_1"
 
 ## 4. Populating the dataset folder
@@ -69,7 +69,7 @@ At this stage, you should have a ```dataset_1``` folder which looks something li
 
 # 5. Creating strain mappings
 
-The next key step is to create a set of strain mappings so that NPLinker can correctly identify strains across the genomics and metabolomics data. To supply these mappings to the application, begin by creating a file called "strain_mappings.csv" in the ```dataset1``` folder. 
+The next key step is to create a set of strain mappings so that NPLinker can correctly identify strains across the genomics and metabolomics data. To supply these mappings to the application, begin by creating a file called "strain_mappings.csv" in the ```dataset_1``` folder. 
 
 Open the file in a text editor. You should add a single line for each strain in the dataset. The first column of each line should contain the most relevant/useful strain label. Each subsequent column should contain the other labels used to refer to the same strain throughout the dataset (NOTE: the number of columns on each line does *NOT* need to be consistent).
 
@@ -84,4 +84,36 @@ Taking this line by line, it is saying:
 * strain2 is also known as strainTWO and strainTWO_, so again NPLinker will treat these as equivalent
 * strain3 is *only* known as strain3 in the dataset, it has no other labels
 
-When NPLinker loads your data, it will warn if it encounters any strains that don't appear in the set of mappings you supply. To make it easier to determine if there are missing mappings, NPLinker generates a pair of CSV files called "unknown_strains_met.csv" and "unknown_strains_gen.csv" each time it is executed. These files will be located inside the ```dataset``` folder. Each contains a list of the unknown strain labels found in the metabolomics and genomics data. 
+When NPLinker loads your data, it will warn if it encounters any strains that don't appear in the set of mappings you supply. To make it easier to determine if there are missing mappings, NPLinker generates a pair of CSV files called "unknown_strains_met.csv" and "unknown_strains_gen.csv" each time it is executed. These files will be located inside the ```dataset_1``` folder. Each contains a list of the unknown strain labels found in the metabolomics and genomics data. 
+
+# 6. Starting the NPLinker Docker image
+
+At this point, you should be ready to run NPLinker. Assuming Docker is already installed, first make sure you have the latest version of the NPLinker image by running the command:
+```
+docker pull andrewramsay/nplinker:latest
+```
+
+To run NPLinker itself, use the command:
+```
+docker run --name webapp -p 5006:5006 -v your_shared_folder:/data:rw andrewramsay/nplinker
+```
+replacing "your_shared_folder" with the full path to your ```nplinker_shared``` folder. It should contain the ```dataset_1``` folder and the ```nplinker.toml``` configuration file, which will be loaded automatically by the application if found in this location. For example, if your shared folder is "C:/Users/myusername/nplinker_shared", the Docker run command becomes:
+```
+docker run --name webapp -p 5006:5006 -v c:/Users/myusername/nplinker_shared:/data:rw andrewramsay/nplinker
+```
+
+(*A brief explanation of the parameters used: ```--name``` tells Docker to assign the name webapp to this container, the ```-p ...``` tells it to open a port so you can connect to the web app running inside, and ```-v ...``` tells Docker where your shared folder is located*)
+
+# 7. Accessing the NPLinker web application
+
+Depending on your dataset and hardware, the loading process may take anywhere from a few seconds to several minutes. When NPLinker loads a dataset for the first time it generates various data files that are cached for subsequent use, so loading the same dataset again will typically be significantly faster. 
+
+As NPLinker loads the dataset, it will display logging messages in the console/terminal window where the Docker container was started. If the loading process succeeds, the final few lines of output should be:
+```
+==========================
+NPLinker server loading completed!
+==========================
+```
+You should now be able to connect to the NPLinker web application by browsing to http://localhost:5006/npapp.
+
+For more information on the web application itself, see [[WebappUsage]].
