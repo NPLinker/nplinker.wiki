@@ -119,3 +119,11 @@ NPLinker server loading completed!
 You should now be able to connect to the NPLinker web application by browsing to http://localhost:5006/npapp.
 
 For more information on the web application itself, see [[WebappUsage]].
+
+# 8. Stopping the web application
+
+To force the Docker container to stop, run this command:
+
+```
+docker container rm -f webapp
+```
