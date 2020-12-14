@@ -24,18 +24,14 @@ NPLinker has various options that can be configured. The easiest way to do this 
 
 To configure NPLinker to load a dataset from the ```dataset_1``` folder, create a new file in ```nplinker_shared``` called ```nplinker.toml```. The Docker version of NPLinker is already configured to look for a file in this location with this name. 
 
-Open the file in a text editor, and add the following content:
+Open the file in a text editor, and add a "root" value as shown below:
 ```
 [dataset]
-root = "path to dataset_1"
+root = "/data/dataset_1"
 ```
-Examples assuming nplinker_shared is in your home folder
-* OSX: 
-  * root = "/Users/myusername/nplinker_shared/dataset_1"
-* Linux:
-  * root = "/home/myusername/nplinker_shared/dataset_1"
-* Windows (NOTE: use "/" or "\\\\" as path separators):
-  * root = "c:/Users/myusername/nplinker_shared/dataset_1"
+The "root" value tells NPLinker the location of the folder containing all the files to be loaded as part of a dataset. 
+
+The path might look strange because it doesn't exist on your system. However inside the Docker container the "/data" folder is mapped to the ```nplinker_shared``` folder, so any files/folders that exist inside ```nplinker_shared``` will be visible to the NPLinker application in the container through "/data". 
 
 ## 4. Populating the dataset folder
 ### 4.1 Metabolomics data
