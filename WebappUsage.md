@@ -24,9 +24,11 @@ Another important point concerns the columns shown in the tables. In each case:
 There is no link between the values of the "ID" column and the other columns. 
 
 ## Scoring methods
-An NPLinker "scoring method" is a generic name for a process which takes in a list of genomics or metabolomics objects and returns a set of links for those objects. The current version of NPLinker only has one available scoring method, Metcalf scoring. In this case, given objects A and B, a link exists between A and B if the Metcalf score for the pair (A, B) exceeds a given threshold. The filtering done by the tables relies on using this method with a relatively low threshold. Once you have selected a set of objects using the tables, you can then perform more strict scoring by running the Metcalf scoring separately on the selected objects. In this case you can easily change the threshold value by clicking the "Configure Metcalf scoring" button. 
+An NPLinker "scoring method" is a generic name for a process which takes in a list of genomics or metabolomics objects and returns a set of links for those objects. The first one implemented by NPLinker is the well-known Metcalf scoring method. In this case, given objects A and B, a link exists between A and B if the Metcalf score for the pair (A, B) exceeds a given threshold. The filtering done by the tables relies on using this method with a relatively low threshold. Once you have selected a set of objects using the tables, you can then perform more strict scoring by running the Metcalf scoring separately on the selected objects. In this case you can easily change the threshold value by clicking the "Configure Metcalf scoring" button. 
 
-Future versions of NPLinker will include other scoring methods, which can be combined in any desired combination by ticking/unticking the checkboxes under the "Selected scoring methods" heading. 
+NPLinker currently includes one other scoring method named "Rosetta". This relies on the presence of knownclusterblast .txt files in the "antismash" folder of your dataset and so may not always be usable (TODO: explain in more detail somewhere). 
+
+Future versions of NPLinker may include other scoring methods. When multiple methods are enabled, they can be combined in any desired combination by ticking/unticking the checkboxes under the "Selected scoring methods" heading. 
 
 ## Workflow
 The goal of this tables-based interface is to make it easy to select a set of one or more objects (e.g. spectra or GCFs) that you wish to find links for and then run a group of one or more scoring methods on them. The generic workflow the app is designed around is:
