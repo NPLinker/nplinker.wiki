@@ -30,14 +30,20 @@ To help populate this file, NPLinker will emit warning messages if it encounters
 
 ## Strain naming schemes (FBMN workflows)
 
-On the metabolomics side, NPLinker matches strains using a relatively simple process. Given a raw strain label like `Abc_12-34_DEF.mzML`, NPLinker will simply remove the `.mzML` (or `.mzXML`) part and treat `Abc_12-34_DEF` as the name of the strain. This in turn means it will expect to find an entry for `Abc_12-34_DEF` in `strain_mappings.csv`. If you wanted to refer to this strain simply as "Abc", you would add the line `Abc,Abc_12-34_DEF`, making it the primary label. 
+On the metabolomics side, NPLinker matches strains using a relatively simple process. Given a raw strain label like `Abc_12-34_DEF.mzML`, NPLinker will simply remove the `.mzML` (or `.mzXML`) part and treat `Abc_12-34_DEF` as the name of the strain. This in turn means it will expect to find an entry for `Abc_12-34_DEF` in `strain_mappings.csv`. If you wanted to refer to this strain simply as "Abc", you could add the line `Abc,Abc_12-34_DEF`, making it the primary label. 
 
 However for datasets where the metabolomics data has been generated using the GNPS Feature-based Molecular Networking (FBMN) workflow, NPLinker can optionally take advantage of the included "metadata table" file to automatically extract extra per-strain information. This relies on the existence of columns named `ATTRIBUTE_Medium` and `ATTRIBUTE_Strain` in the metadata table file (normally located under `<dataset folder>/metadata_table/metadata_table-00000.txt`). 
 
-Where these columns exist and contain valid data, NPLinker can be configured to use an alternative method of parsing strain labels. The key differences are:
+Where these columns exist and contain valid data, NPLinker can be configured to use an alternative method of parsing strain labels. There are two differences to note compared to the normal method:
 
- 1. The content of the ATTRIBUTE_Strain column will automatically be treated as an alternative to the label in the `filename` column. This is easiest to explain with an example. Given a filename/label like `Abc_12-34_DEF.mzML`, NPLinker would normally expect to find an entry in the strain mappings file for `Abc_12-34_DEF`. However in this mode it will also treat the value of the strain column in the corresponding row of the metadata table as an alternative label for the same strain. If the column contained `Abc`, you could add that label to your strain mappings and it would match all rows in the table with the same value, e.g. if the same strain occurred with multiple different growth media. This could help to reduce the number of mappings that need to be manually created. 
- 2. The second important change is that the ATTRIBUTE_Medium column can also be parsed (if present) in order to record the growth media for each strain. This should happen automatically as long as the column is present. 
+ 1. The content of the ATTRIBUTE_Strain column will automatically be treated as an alternative to the label in the `filename` column. This is easiest to explain with an example. Given a filename/label like `Abc_12-34_DEF.mzML`, NPLinker would normally expect to find an entry in the strain mappings file for `Abc_12-34_DEF`. 
+ However in this mode it will also treat the value of the strain column in the corresponding row of the metadata table as an alternative label for the same strain. If the column contained `Abc`, you could add that label to your strain mappings and it would match all rows in the table with the same value, e.g. if the same strain occurred with multiple different growth media. This may help to reduce the number of mappings that need to be manually created. 
+ 2. The second important change is that the ATTRIBUTE_Medium column can also be parsed (if present) in order to record the growth media for each strain. This should happen automatically as long as the column is present, and the information will be displayed in the web application when viewing strains.
 
-TODO config file option?
+To enable this mode, you need to add a line to the "[dataset]" section of your `nplinker.toml` file. If the "[dataset]" section already exists, add the new line underneath it, otherwise simply paste in the following:
+```
+[dataset]
+extended_metadata_table_parsing = True
+```
+This option defaults to being disabled.
 
