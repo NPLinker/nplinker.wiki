@@ -71,7 +71,7 @@ The next key step is to create a set of strain mappings so that NPLinker can cor
 
 Open the file in a text editor. You should add a single line for each strain in the dataset. The first column of each line should contain the most relevant/useful strain label. Each subsequent column should contain the other labels used to refer to the same strain throughout the dataset (NOTE: the number of columns on each line does *NOT* need to be consistent).
 
-Here is a trival example:
+Here is a trivial example:
 ```
 strain1,strain1A,strain1.B,strain1_C,strainONE
 strain2,strainTWO,strainTWO_
