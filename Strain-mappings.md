@@ -26,11 +26,13 @@ Taking this line by line, it is saying:
 
 To help populate this file, NPLinker will emit warning messages if it encounters any unknown strains while loading your data, and it will also generate a pair of CSV files called "unknown_strains_met.csv" and "unknown_strains_gen.csv" each time it is executed. These files will be located inside the dataset folder. Each file contains a list of the unknown strain labels found in the metabolomics and genomics data. When you have added all strains to the `strain_mappings.csv` file, these 2 files should be empty except for their header lines. 
 
-## Strain naming schemes
+## Strain naming schemes (FBMN workflows)
 
 On the metabolomics side, NPLinker matches strains using a relatively simple process. Given a raw strain label like `Abc_12-34_DEF.mzML`, NPLinker will simply remove the `.mzML` (or `.mzXML`) part and treat `Abc_12-34_DEF` as the name of the strain. This in turn means it will expect to find an entry for `Abc_12-34_DEF` in `strain_mappings.csv`. If you wanted to refer to this strain simply as "Abc", you would add the line `Abc,Abc_12-34_DEF`, making it the primary label. 
 
 However for datasets where the metabolomics data has been generated using the GNPS Feature-based Molecular Networking (FBMN) workflow, NPLinker can optionally take advantage of the included "metadata table" file to automatically extract extra per-strain information. Currently this is limited to parsing growth media labels when that column is included in the metadata table. 
 
-TODO config file option
+TODO finish this description
+
+TODO config file option?
 
