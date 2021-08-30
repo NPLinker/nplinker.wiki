@@ -43,7 +43,7 @@ Where these columns exist and contain valid data, NPLinker can be configured to 
 To enable this mode, you need to add a line to the "[dataset]" section of your `nplinker.toml` file. If the "[dataset]" section already exists, add the new line underneath it, otherwise simply paste in the following:
 ```
 [dataset]
-extended_metadata_table_parsing = True
+extended_metadata_table_parsing = true
 ```
 This option defaults to being disabled.
 
