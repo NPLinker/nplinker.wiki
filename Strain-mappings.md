@@ -8,9 +8,11 @@ NPLinker requires a set of user-supplied strain mappings in order to correctly m
 
 Start by creating the `strain_mappings.csv` file and open it in a text editor. You must add a single line in the file for each strain in the dataset. If you don't add a line for a particular strain, NPLinker will still be able to load the dataset but it will **NOT** include that strain, so the resulting sets of BGC/GCF/Spectrum/MolFam objects will be incomplete. 
 
-The first column of each line should contain the most relevant/useful/easy-to-read strain label. Each subsequent column should contain any other labels used to refer to the same strain throughout the dataset (**NOTE**: the number of columns on each line does not need to be consistent).
+The first column of each line should contain the most relevant/useful/easy-to-read strain label. Each subsequent column should contain any other labels used to refer to the same strain throughout the dataset. 
 
-Here is a trival example:
+Note the number of columns on each line does not need to be consistent, and that NPLinker will automatically remove `.mzML` and `.mzXML` from strain labels it parses so you don't need to include them in the mappings file.
+
+Here is a trivial example:
 
 ```
 strain1,strain1A,strain1.B,strain1_C,strainONE
@@ -30,9 +32,12 @@ To help populate this file, NPLinker will emit warning messages if it encounters
 
 On the metabolomics side, NPLinker matches strains using a relatively simple process. Given a raw strain label like `Abc_12-34_DEF.mzML`, NPLinker will simply remove the `.mzML` (or `.mzXML`) part and treat `Abc_12-34_DEF` as the name of the strain. This in turn means it will expect to find an entry for `Abc_12-34_DEF` in `strain_mappings.csv`. If you wanted to refer to this strain simply as "Abc", you would add the line `Abc,Abc_12-34_DEF`, making it the primary label. 
 
-However for datasets where the metabolomics data has been generated using the GNPS Feature-based Molecular Networking (FBMN) workflow, NPLinker can optionally take advantage of the included "metadata table" file to automatically extract extra per-strain information. Currently this is limited to parsing growth media labels when that column is included in the metadata table. 
+However for datasets where the metabolomics data has been generated using the GNPS Feature-based Molecular Networking (FBMN) workflow, NPLinker can optionally take advantage of the included "metadata table" file to automatically extract extra per-strain information. This relies on the existence of columns named `ATTRIBUTE_Medium` and `ATTRIBUTE_Strain` in the metadata table file (normally located under `<dataset folder>/metadata_table/metadata_table-00000.txt`). 
 
-TODO finish this description
+Where these columns exist and contain valid data, NPLinker can be configured to use an alternative method of parsing strain labels. The key differences are:
+
+ 1. The content of the ATTRIBUTE_Strain column will automatically be treated as an alternative to the label in the `filename` column. This is easiest to explain with an example. Given a filename/label like `Abc_12-34_DEF.mzML`, NPLinker would normally expect to find an entry in the strain mappings file for `Abc_12-34_DEF`. However in this mode it will also treat the value of the strain column in the corresponding row of the metadata table as an alternative label for the same strain. If the column contained `Abc`, you could add that label to your strain mappings and it would match all rows in the table with the same value, e.g. if the same strain occurred with multiple different growth media. This could help to reduce the number of mappings that need to be manually created. 
+ 2. The second important change is that the ATTRIBUTE_Medium column can also be parsed (if present) in order to record the growth media for each strain. This should happen automatically as long as the column is present. 
 
 TODO config file option?
 
