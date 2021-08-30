@@ -67,7 +67,7 @@ At this stage, you should have a ```dataset_1``` folder which looks something li
 
 # 5. Creating strain mappings
 
-The next key step is to create a set of strain mappings so that NPLinker can correctly identify strains across the genomics and metabolomics data. To supply these mappings to the application, begin by creating a file called "strain_mappings.csv" in the ```dataset_1``` folder. 
+The next key step is to create a set of strain mappings so that NPLinker can correctly identify strains across the genomics and metabolomics data. To supply these mappings to the application, begin by creating a file called "strain_mappings.csv" in the ```dataset_1``` folder. For more details see [here](https://github.com/sdrogers/nplinker/wiki/Strain-mappings).
 
 Open the file in a text editor. You should add a single line for each strain in the dataset. The first column of each line should contain the most relevant/useful strain label. Each subsequent column should contain the other labels used to refer to the same strain throughout the dataset (NOTE: the number of columns on each line does *NOT* need to be consistent).
 
