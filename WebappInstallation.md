@@ -33,7 +33,7 @@ The Docker version of NPLinker has no direct access to the filesystem on your lo
 Next, you need to add a few lines to the ```nplinker.toml``` configuration file to tell the web application which dataset it should load. Open the file in any text editor and paste in these lines:
 ```
 [dataset]
-    root = "platform:MSV000079284"
+root = "platform:MSV000079284"
 ```
 Then save and close the file. The ```root``` value is all that is required to load a dataset. It can be set to a local folder, or combined with the "platform:" prefix and a valid ID to the Paired Omics platform, download the selected project metadata, and then retrieve the individual dataset files. For more information on the configuration file, see [here](https://github.com/sdrogers/nplinker/blob/master/prototype/nplinker/data/nplinker.toml).
 
