@@ -20,7 +20,7 @@ Inside the ```nplinker_shared``` folder, create a new subfolder. Once again the 
 
 ## 3. Create a basic NPLinker configuration file
 
-NPLinker has various options that can be configured. The easiest way to do this is by using a configuration file. The file contains text formatted using simple [TOML](https://github.com/toml-lang/toml) syntax and so has a ```.toml``` extension. A complete example of an NPLinker configuration file can be found [here](https://github.com/sdrogers/nplinker/blob/master/prototype/nplinker/data/nplinker.toml), but a typical example will be only a few lines long. 
+NPLinker has various options that can be configured. The easiest way to do this is by using a configuration file. The file contains text formatted using simple [TOML](https://github.com/toml-lang/toml) syntax and so has a ```.toml``` extension. A complete example of an NPLinker configuration file can be found [here](https://github.com/NPLinker/nplinker/blob/main/src/nplinker/data/nplinker.toml), but a typical example will be only a few lines long. 
 
 To configure NPLinker to load a dataset from the ```dataset_1``` folder, create a new file in ```nplinker_shared``` called ```nplinker.toml```. The Docker version of NPLinker is already configured to look for a file in this location with this name. 
 
@@ -68,7 +68,7 @@ At this stage, you should have a ```dataset_1``` folder which looks something li
 
 # 5. Creating strain mappings
 
-The next key step is to create a set of strain mappings so that NPLinker can correctly identify strains across the genomics and metabolomics data. To supply these mappings to the application, begin by creating a file called "strain_mappings.csv" in the ```dataset_1``` folder. For more details see [here](https://github.com/sdrogers/nplinker/wiki/Strain-mappings).
+The next key step is to create a set of strain mappings so that NPLinker can correctly identify strains across the genomics and metabolomics data. To supply these mappings to the application, begin by creating a file called "strain_mappings.csv" in the ```dataset_1``` folder. For more details see [here](https://github.com/NPLinker/nplinker/wiki/Strain-mappings).
 
 Open the file in a text editor. You should add a single line for each strain in the dataset. The first column of each line should contain the most relevant/useful strain label. Each subsequent column should contain the other labels used to refer to the same strain throughout the dataset (NOTE: the number of columns on each line does *NOT* need to be consistent).
 
@@ -91,16 +91,16 @@ When NPLinker loads your data, it will warn if it encounters any strains that do
 
 At this point, you should be ready to run NPLinker. Assuming Docker is already installed, first make sure you have the latest version of the NPLinker image by running the command:
 ```
-docker pull andrewramsay/nplinker:latest
+docker pull nlesc/nplinker:latest
 ```
 
 To run NPLinker itself, use the command:
 ```
-docker run --name webapp -p 5006:5006 -v your_shared_folder:/data:rw andrewramsay/nplinker
+docker run --name webapp -p 5006:5006 -v your_shared_folder:/data:rw nlesc/nplinker
 ```
 replacing "your_shared_folder" with the full path to your ```nplinker_shared``` folder. It should contain the ```dataset_1``` folder and the ```nplinker.toml``` configuration file, which will be loaded automatically by the application if found in this location. For example, if your shared folder is "C:/Users/myusername/nplinker_shared", the Docker run command becomes:
 ```
-docker run --name webapp -p 5006:5006 -v c:/Users/myusername/nplinker_shared:/data:rw andrewramsay/nplinker
+docker run --name webapp -p 5006:5006 -v c:/Users/myusername/nplinker_shared:/data:rw nlesc/nplinker
 ```
 
 (*A brief explanation of the parameters used: ```--name``` tells Docker to assign the name webapp to this container, the ```-p ...``` tells it to open a port so you can connect to the web app running inside, and ```-v ...``` tells Docker where your shared folder is located*)
@@ -115,7 +115,7 @@ As NPLinker loads the dataset, it will display logging messages in the console/t
 NPLinker server loading completed!
 ==========================
 ```
-You should now be able to connect to the NPLinker web application by browsing to http://localhost:5006/npapp.
+You should now be able to connect to the NPLinker web application by browsing to http://localhost:5006/nplinker.
 
 For more information on the web application itself, see [[WebappUsage]].
 
