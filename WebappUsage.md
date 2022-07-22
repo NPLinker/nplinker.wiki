@@ -1,6 +1,6 @@
 # Using the NPLinker web application
 
-Once your dataset has finished loading, you should be able to access the web application simply by browsing to <http://localhost:5006/npapp>. If everything worked correctly, you will see a page layout similar to the image below:
+Once your dataset has finished loading, you should be able to access the web application simply by browsing to <http://localhost:5006/nplinker>. If everything worked correctly, you will see a page layout similar to the image below:
 
 [[images/userguide1.png]]
 
