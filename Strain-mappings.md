@@ -1,4 +1,4 @@
-(This is an extended version of the [description of how to best prepare a set of strain mappings for use with NPLinker](https://github.com/sdrogers/nplinker/wiki/LoadingLocalData#5-creating-strain-mappings))
+(This is an extended version of the [description of how to best prepare a set of strain mappings for use with NPLinker](https://github.com/NPLInker/nplinker/wiki/LoadingLocalData#5-creating-strain-mappings))
 
 ***
 
