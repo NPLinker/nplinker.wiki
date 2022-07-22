@@ -10,7 +10,7 @@ To download Docker for Mac OS X, go [here](https://docs.docker.com/docker-for-ma
 
 Once Docker is installed, the next step is to download the NPLinker image from the Docker Hub repository. Start the Docker application, then open a terminal/console window (Windows: Win+R, type "cmd", hit return, Mac: open the "Terminal" app) and run the following command:
 
-```docker pull andrewramsay/nplinker:latest```
+```docker pull nlesc/nplinker:latest```
 
 You should see a series of files being downloaded by Docker, followed by "Pull complete" messages as each one finishes. The full download may take a few minutes depending on your internet connection speed as the full image is several gigabytes in size. This download process only has to be done once, and any future releases will typically only require smaller downloads to update existing local files. 
 
@@ -41,11 +41,11 @@ Then save and close the file. The ```root``` value is all that is required to lo
 
 With the configuration file created, you're ready to launch the web application and open it in your browser. To start the app, run this command from your terminal/console window:
 
-```docker run --name webapp -p 5006:5006 -v <your shared folder>:/data:rw andrewramsay/nplinker```
+```docker run --name webapp -p 5006:5006 -v <your shared folder>:/data:rw nlesc/nplinker```
 
 where ```<your shared folder>``` is the full path to the folder you created above. For example:
 
-```docker run --name webapp -p 5006:5006 -v c:\users\myusername\desktop\nplinker_shared:/data:rw andrewramsay/nplinker```
+```docker run --name webapp -p 5006:5006 -v c:\users\myusername\desktop\nplinker_shared:/data:rw nlesc/nplinker```
 
 The parameters are all quite simple: ```--name``` tells Docker to assign the name ```webapp``` to this container, the ```-p ...``` tells it to open a port so you can connect to the web app inside, and ```-v``` tells Docker where your shared folder is located. 
 
