@@ -1,4 +1,4 @@
-Welcome to the nplinker wiki!
+Welcome to the NPLinker wiki!
 
 ***
 
