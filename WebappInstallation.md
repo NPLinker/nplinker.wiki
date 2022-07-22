@@ -2,11 +2,9 @@
 
 ## Initial steps
 
-You will need to install Docker on your local machine if you don't have it already. This guide is written with the assumption you are using Windows, but most of the details will remain the same for other platforms where Docker is supported like, OS X or common Linux distributions. 
+You will need to install Docker on your local machine.. This guide assumes that you are using Windows, but most of the details will remain the same for other platforms like Linux and macOS.
 
-To download Docker for Windows, go [here](https://docs.docker.com/docker-for-windows/install).
-
-To download Docker for Mac OS X, go [here](https://docs.docker.com/docker-for-mac/install).
+To download Docker, go [here](https://docs.docker.com/get-docker/).
 
 Once Docker is installed, the next step is to download the NPLinker image from the Docker Hub repository. Start the Docker application, then open a terminal/console window (Windows: Win+R, type "cmd", hit return, Mac: open the "Terminal" app) and run the following command:
 
@@ -35,7 +33,7 @@ Next, you need to add a few lines to the ```nplinker.toml``` configuration file 
 [dataset]
 root = "platform:MSV000079284"
 ```
-Then save and close the file. The ```root``` value is all that is required to load a dataset. It can be set to a local folder, or combined with the "platform:" prefix and a valid ID to the Paired Omics platform, download the selected project metadata, and then retrieve the individual dataset files. For more information on the configuration file, see [here](https://github.com/sdrogers/nplinker/blob/master/prototype/nplinker/data/nplinker.toml).
+Then save and close the file. The ```root``` value is all that is required to load a dataset. It can be set to a local folder, or combined with the "platform:" prefix and a valid ID to the Paired Omics platform, download the selected project metadata, and then retrieve the individual dataset files. For more information on the configuration file, see [here](https://github.com/NPLinker/nplinker/blob/main/src/nplinker/data/nplinker.toml).
 
 ## Running the web application
 
@@ -55,9 +53,9 @@ Here is a brief summary of the steps NPLinker performs during this process:
 1. Retrieve the project data from the paired platform
 2. Extract the URL for the corresponding GNPS job output and download this file from the GNPS website
 3. For each of the genome labels listed in the project data, attempt to resolve them to a RefSeq accession ID, look up the ID on the antiSMASH website, and download the genome data (if available)
-4. Download a copy of the MiBIG database (JSON format). The version retrieved can be controlled using the `mibig_version` setting in the [configuration file](https://github.com/sdrogers/nplinker/blob/master/prototype/nplinker/data/nplinker.toml), and the current default is "1.4". 
+4. Download a copy of the MiBIG database (JSON format). The version retrieved can be controlled using the `mibig_version` setting in the [configuration file](https://github.com/NPLinker/nplinker/blob/main/src/nplinker/data/nplinker.toml), and the current default is "1.4". 
 5. Extract all the downloaded files to the following path on your local machine: <shared folder>/nplinker_data/pairedomics/extracted/<project ID>
-6. (Optionally) Run BiG-SCAPE on the downloaded antiSMASH data. BiG-SCAPE is packaged in the Docker image along with NPLinker, and is run by default if no local BiG-SCAPE data is provided. **NOTE**: NPLinker includes some BiG-SCAPE parameters by default (e.g. `--mibig`, `--clans-off`). If you want to adjust this, you will need to edit the `extra_bigscape_parameters` setting described in the [sample configuration file](https://github.com/sdrogers/nplinker/blob/666669e32724139bcc27d6869a986f891c1dc0cf/prototype/nplinker/data/nplinker.toml#L200).
+6. (Optionally) Run BiG-SCAPE on the downloaded antiSMASH data. BiG-SCAPE is packaged in the Docker image along with NPLinker, and is run by default if no local BiG-SCAPE data is provided. **NOTE**: NPLinker includes some BiG-SCAPE parameters by default (e.g. `--mibig`, `--clans-off`). If you want to adjust this, you will need to edit the `extra_bigscape_parameters` setting described in the [sample configuration file](https://github.com/NPLinker/nplinker/blob/main/src/nplinker/data/nplinker.toml#L180).
 7. Parse the GNPS/BiG-SCAPE/antiSMASH data to create sets of Molecular Families, Spectra, GCFs, and BGCs 
 8. Run Metcalf scoring on the objects with a relatively low threshold (which can be changed in the configuration file if required). This is done in order to preemptively filter out low scoring objects which do not appear to have any interesting links, which in turn increases the performance of the application
 9. Launch the web interface to allow you to explore the dataset and links
